@@ -1,0 +1,32 @@
+# Default profile: in-memory H2, so `./gradlew bootRun` works with no database installed.
+spring:
+  datasource:
+    url: jdbc:h2:mem:wallet;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8081
+
+# Card-number encryption key: 32 random bytes, base64. Set WALLET_PAN_KEY in the environment;
+# never commit a real key. Generate one with: openssl rand -base64 32
+wallet:
+  pan-key: ${WALLET_PAN_KEY:}
+
+---
+# PostgreSQL: SPRING_PROFILES_ACTIVE=postgres (see docker-compose.yml)
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/wallet}
+    username: ${DB_USER:wallet}
+    password: ${DB_PASSWORD:wallet}

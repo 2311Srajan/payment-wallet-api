@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Wallet API – live demo</title>
+<style>
+  :root { --bg:#0f172a; --card:#111c33; --line:#22304d; --ink:#e2e8f0; --dim:#94a3b8; --acc:#38bdf8; --ok:#34d399; --bad:#f87171; --warn:#fbbf24; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:20px 24px 8px; max-width:1180px; margin:auto; }
+  h1 { margin:0; font-size:24px; } h1 span { color:var(--acc); }
+  .sub { color:var(--dim); margin:4px 0 0; }
+  .mode { display:inline-block; margin-top:10px; padding:4px 10px; border-radius:999px; font-size:13px; border:1px solid var(--line); }
+  main { max-width:1180px; margin:auto; padding:12px 24px 40px; display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  h2 { margin:0 0 4px; font-size:16px; } .hint { color:var(--dim); font-size:13px; margin:0 0 12px; }
+  label { display:block; font-size:12px; color:var(--dim); margin:8px 0 3px; }
+  input, select { width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:#0b1426; color:var(--ink); font:inherit; }
+  .row { display:flex; gap:8px; } .row > * { flex:1; }
+  button { margin-top:10px; padding:8px 12px; border:0; border-radius:8px; background:var(--acc); color:#06202e; font-weight:600; cursor:pointer; font:inherit; font-weight:600; }
+  button.ghost { background:transparent; color:var(--acc); border:1px solid var(--acc); }
+  pre { background:#0b1426; border:1px solid var(--line); border-radius:8px; padding:10px; font-size:12px; overflow:auto; max-height:220px; margin:10px 0 0; white-space:pre-wrap; word-break:break-all; }
+  table { width:100%; border-collapse:collapse; font-size:13px; } th, td { text-align:left; padding:6px 4px; border-bottom:1px solid var(--line); } th { color:var(--dim); font-weight:500; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+  .wide { grid-column:1/-1; }
+  .wallets { display:flex; gap:10px; flex-wrap:wrap; } .wallet { flex:1; min-width:140px; padding:10px; border:1px solid var(--line); border-radius:10px; }
+  .wallet b { font-size:20px; display:block; } .wallet small { color:var(--dim); }
+  footer { max-width:1180px; margin:auto; padding:0 24px 30px; color:var(--dim); font-size:13px; }
+  a { color:var(--acc); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Payment Wallet <span>API</span> – live demo</h1>
+  <p class="sub">Idempotent payments, an append-only audit log and card tokenisation (PCI DSS principles). Java 17 · Spring Boot · PostgreSQL. <a href="https://github.com/2311Srajan/payment-wallet-api">Source on GitHub</a></p>
+  <span class="mode" id="mode"></span>
+</header>
+<main>
+  <section class="wide">
+    <h2>Wallets</h2>
+    <p class="hint">Amounts are stored in paise as integers. Create two wallets, add money from a tokenised card, then transfer.</p>
+    <div class="row"><input id="owner" placeholder="Owner name" value="Srajan"><button style="flex:0 0 auto;margin-top:0" onclick="ui.createWallet()">Create wallet</button></div>
+    <div class="wallets" id="wallets" style="margin-top:12px"></div>
+  </section>
+
+  <section>
+    <h2>1 · Tokenise a card</h2>
+    <p class="hint">Test cards only (e.g. 4111 1111 1111 1111). The CVV is checked, then thrown away.</p>
+    <label>Card number</label><input id="pan" value="4111 1111 1111 1111">
+    <div class="row"><div><label>Month</label><input id="mm" value="12"></div><div><label>Year</label><input id="yy" value="2030"></div><div><label>CVV</label><input id="cvv" value="123"></div></div>
+    <button onclick="ui.tokenise()">Tokenise</button>
+    <pre id="cardOut">Response will appear here.</pre>
+  </section>
+
+  <section>
+    <h2>2 · Top up (idempotent)</h2>
+    <p class="hint">Press “Send” twice with the same key: the retry is replayed and money moves once. Change the amount but keep the key: rejected.</p>
+    <div class="row"><div><label>Wallet</label><select id="tuWallet"></select></div><div><label>Amount (₹)</label><input id="tuAmt" value="500"></div></div>
+    <label>Card token</label><select id="tuCard"></select>
+    <label>Idempotency-Key</label><div class="row"><input id="tuKey"><button class="ghost" style="flex:0 0 auto;margin-top:0" onclick="ui.newKey('tuKey')">New key</button></div>
+    <button onclick="ui.topUp()">Send</button>
+    <pre id="tuOut">Response will appear here.</pre>
+  </section>
+
+  <section>
+    <h2>3 · Transfer</h2>
+    <p class="hint">Each wallet is locked during the transfer, so the balance can never go below zero.</p>
+    <div class="row"><div><label>From</label><select id="trFrom"></select></div><div><label>To</label><select id="trTo"></select></div><div><label>Amount (₹)</label><input id="trAmt" value="100"></div></div>
+    <button onclick="ui.transfer()">Transfer</button>
+    <button class="ghost" onclick="ui.race()">Race: fire 50 transfers at once</button>
+    <pre id="trOut">Response will appear here.</pre>
+  </section>
+
+  <section class="wide">
+    <h2>Audit log</h2>
+    <p class="hint">Append-only. Every attempt is recorded, including rejections, and no card number ever appears here.</p>
+    <div style="max-height:420px;overflow:auto"><table><thead><tr><th>#</th><th>Time</th><th>Action</th><th>Wallet</th><th>Amount</th><th>Outcome</th><th>Detail</th><th>Idempotency-Key</th></tr></thead><tbody id="audit"></tbody></table></div>
+  </section>
+
+  <section class="wide">
+    <h2>⚙️ Settings</h2>
+    <p class="hint">Leave empty to run in your browser with the same rules as the API. To use the real Spring Boot back end, run <code>./gradlew bootRun</code> and enter <code>http://localhost:8081</code>.</p>
+    <div class="row"><input id="apiBase" placeholder="http://localhost:8081"><button style="flex:0 0 auto;margin-top:0" onclick="ui.setApi()">Save</button></div>
+  </section>
+</main>
+<footer>Learning project applying PCI DSS principles; not a PCI-certified system. Use test card numbers only.</footer>
+
+<script>
+'use strict';
+const rupees = p => '₹' + (p / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 });
+const toPaise = v => Math.round(parseFloat(v) * 100);
+const $ = id => document.getElementById(id);
+
+/* ---------- In-browser back end: same contract and rules as the Spring Boot API ---------- */
+const local = (() => {
+  const db = { wallets: [], ledger: [], cards: new Map(), idem: new Map(), audit: [] };
+  let aesKey;
+  const MAX = 10_000_000;
+  const err = (status, error, message) => ({ status, body: { error, message } });
+  const audit = (action, walletId, amount, outcome, detail, key) =>
+    db.audit.push({ id: db.audit.length + 1, action, walletId, amount, outcome, detail, idempotencyKey: key, createdAt: new Date().toISOString() });
+  const luhn = d => { let s = 0, dbl = false; for (let i = d.length - 1; i >= 0; i--) { let n = +d[i]; if (dbl) { n *= 2; if (n > 9) n -= 9; } s += n; dbl = !dbl; } return s % 10 === 0; };
+  const brand = d => { const two = +d.slice(0, 2), four = +d.slice(0, 4);
+    if (d[0] === '4') return 'VISA'; if ((two >= 51 && two <= 55) || (four >= 2221 && four <= 2720)) return 'MASTERCARD';
+    if (two === 34 || two === 37) return 'AMEX'; if ([60, 65, 81, 82].includes(two) || d.startsWith('508')) return 'RUPAY'; return 'OTHER'; };
+  const sha256 = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  const rid = () => b64(crypto.getRandomValues(new Uint8Array(18))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+  async function encrypt(pan) {
+    aesKey ??= await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, new TextEncoder().encode(pan));
+    const all = new Uint8Array(12 + ct.byteLength); all.set(iv); all.set(new Uint8Array(ct), 12); return b64(all);
+  }
+
+  // One request at a time, like row locks in the database.
+  let chain = Promise.resolve();
+  const serial = fn => (chain = chain.then(fn, fn));
+
+  async function idempotent(key, op, request, walletId, amount, fn) {
+    if (!key || !/^[A-Za-z0-9_.:-]{8,100}$/.test(key)) return err(400, 'IDEMPOTENCY_KEY_REQUIRED', 'Idempotency-Key header is required (8-100 characters)');
+    const hash = await sha256(op + '|' + JSON.stringify(request));
+    return serial(() => {
+      const rec = db.idem.get(key);
+      if (rec) return rec.hash !== hash ? err(422, 'IDEMPOTENCY_KEY_REUSED', 'this Idempotency-Key was already used for a different request')
+                                        : { status: rec.status, body: rec.body, replayed: true };
+      const r = fn();
+      if (r.status >= 400) { audit(op.split(':')[0], walletId, amount, 'REJECTED', r.body.error, key); return r; }
+      db.idem.set(key, { hash, status: r.status, body: r.body });
+      return r;
+    });
+  }
+  const wallet = id => db.wallets.find(w => w.id === +id);
+  const amountOk = a => Number.isInteger(a) && a > 0 && a <= MAX;
+
+  return {
+    async createWallet(ownerName) {
+      if (!ownerName || !ownerName.trim()) return err(400, 'INVALID_OWNER', 'ownerName is required');
+      const w = { id: db.wallets.length + 1, ownerName: ownerName.trim(), currency: 'INR', balance: 0, createdAt: new Date().toISOString() };
+      db.wallets.push(w); audit('WALLET_CREATED', w.id, null, 'SUCCESS', null, null); return { status: 201, body: { ...w } };
+    },
+    async wallets() { return db.wallets.map(w => ({ ...w })); },
+    async tokenise({ cardNumber, expiryMonth, expiryYear, cvv }) {
+      const pan = String(cardNumber || '').replace(/[\s-]/g, '');
+      if (!/^\d{13,19}$/.test(pan) || !luhn(pan)) return err(400, 'INVALID_CARD', 'card number failed validation');
+      const mm = +expiryMonth, yy = +expiryYear, now = new Date();
+      if (!(mm >= 1 && mm <= 12 && yy >= 2000 && yy <= 2099)) return err(400, 'INVALID_EXPIRY', 'expiry month/year are invalid');
+      if (yy < now.getFullYear() || (yy === now.getFullYear() && mm < now.getMonth() + 1)) return err(400, 'CARD_EXPIRED', 'card has expired');
+      if (!/^\d{3,4}$/.test(String(cvv || ''))) return err(400, 'INVALID_CVV', 'cvv must be 3 or 4 digits');
+      const token = 'tok_' + rid(), card = { token, encryptedPan: await encrypt(pan), last4: pan.slice(-4), brand: brand(pan), expiryMonth: mm, expiryYear: yy };
+      db.cards.set(token, card); // no CVV stored
+      audit('CARD_TOKENISED', null, null, 'SUCCESS', card.brand + ' ****' + card.last4, null);
+      return { status: 201, body: { token, brand: card.brand, last4: card.last4, expiryMonth: mm, expiryYear: yy }, stored: { token, encryptedPan: card.encryptedPan, last4: card.last4, cvv: '(not stored)' } };
+    },
+    async topUp(walletId, req, key) {
+      return idempotent(key, 'TOPUP:' + walletId, req, +walletId, req.amount, () => {
+        if (!amountOk(req.amount)) return err(400, 'INVALID_AMOUNT', 'amount must be between 1 and ' + MAX + ' paise');
+        const card = db.cards.get(req.cardToken); if (!card) return err(422, 'UNKNOWN_CARD_TOKEN', 'card token not found');
+        const w = wallet(walletId); if (!w) return err(404, 'WALLET_NOT_FOUND', 'wallet ' + walletId + ' not found');
+        w.balance += req.amount; const ref = card.brand + ' ****' + card.last4;
+        const e = { id: db.ledger.length + 1, walletId: w.id, type: 'TOPUP', amount: req.amount, balanceAfter: w.balance, cardRef: ref, idempotencyKey: key };
+        db.ledger.push(e); audit('TOPUP', w.id, req.amount, 'SUCCESS', ref, key);
+        return { status: 201, body: { transactionId: e.id, walletId: w.id, amount: req.amount, balance: w.balance, card: ref, at: new Date().toISOString() } };
+      });
+    },
+    async transfer(req, key) {
+      return idempotent(key, 'TRANSFER', req, +req.fromWalletId, req.amount, () => {
+        if (!amountOk(req.amount)) return err(400, 'INVALID_AMOUNT', 'amount must be between 1 and ' + MAX + ' paise');
+        if (+req.fromWalletId === +req.toWalletId) return err(400, 'SAME_WALLET', 'cannot transfer to the same wallet');
+        const from = wallet(req.fromWalletId), to = wallet(req.toWalletId);
+        if (!from || !to) return err(404, 'WALLET_NOT_FOUND', 'wallet not found');
+        if (from.balance < req.amount) return err(422, 'INSUFFICIENT_FUNDS', 'insufficient funds');
+        from.balance -= req.amount; to.balance += req.amount;
+        const out = { id: db.ledger.length + 1, walletId: from.id, type: 'TRANSFER_OUT', amount: -req.amount, balanceAfter: from.balance, idempotencyKey: key };
+        const inn = { id: db.ledger.length + 2, walletId: to.id, type: 'TRANSFER_IN', amount: req.amount, balanceAfter: to.balance, idempotencyKey: key };
+        db.ledger.push(out, inn); audit('TRANSFER', from.id, req.amount, 'SUCCESS', 'to wallet ' + to.id, key);
+        return { status: 201, body: { debitTransactionId: out.id, creditTransactionId: inn.id, fromWalletId: from.id, toWalletId: to.id, amount: req.amount, fromBalance: from.balance, at: new Date().toISOString() } };
+      });
+    },
+    async audit() { return [...db.audit].reverse().slice(0, 200); }
+  };
+})();
+
+/* ---------- Real API adapter (same shape) ---------- */
+const remote = base => {
+  const call = async (method, path, body, key) => {
+    const headers = { 'Content-Type': 'application/json' }; if (key) headers['Idempotency-Key'] = key;
+    const r = await fetch(base + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+    return { status: r.status, body: await r.json(), replayed: r.headers.get('Idempotent-Replayed') === 'true' };
+  };
+  const wallets = [];
+  return {
+    async createWallet(ownerName) { const r = await call('POST', '/api/wallets', { ownerName }); if (r.status === 201) wallets.push(r.body.id); return r; },
+    async wallets() { return Promise.all(wallets.map(async id => (await call('GET', '/api/wallets/' + id)).body)); },
+    tokenise: req => call('POST', '/api/cards', req),
+    topUp: (id, req, key) => call('POST', '/api/wallets/' + id + '/topups', req, key),
+    transfer: (req, key) => call('POST', '/api/transfers', req, key),
+    async audit() { return (await call('GET', '/api/audit')).body; }
+  };
+};
+
+/* ---------- UI ---------- */
+let api = local; const cardTokens = [];
+const ui = {
+  newKey(id) { $(id).value = 'key-' + crypto.randomUUID().slice(0, 18); },
+  show(el, r) {
+    const cls = r.status < 300 ? (r.replayed ? 'warn' : 'ok') : 'bad';
+    $(el).innerHTML = `<span class="${cls}">HTTP ${r.status}${r.replayed ? ' · Idempotent-Replayed: true (no money moved)' : ''}</span>\n` +
+      JSON.stringify(r.body, null, 2).replace(/</g, '&lt;') + (r.stored ? '\n\nStored in the vault:\n' + JSON.stringify(r.stored, null, 2) : '');
+  },
+  async refresh() {
+    const ws = await api.wallets();
+    $('wallets').innerHTML = ws.length ? ws.map(w => `<div class="wallet"><small>Wallet #${w.id} · ${w.ownerName.replace(/</g, '&lt;')}</small><b>${rupees(w.balance)}</b></div>`).join('') : '<p class="hint">No wallets yet.</p>';
+    const opts = ws.map(w => `<option value="${w.id}">#${w.id} ${w.ownerName.replace(/</g, '&lt;')}</option>`).join('');
+    for (const id of ['tuWallet', 'trFrom', 'trTo']) { const v = $(id).value; $(id).innerHTML = opts; if (v) $(id).value = v; }
+    if (ws.length > 1 && $('trFrom').value === $('trTo').value) $('trTo').value = ws[1].id;
+    $('tuCard').innerHTML = cardTokens.map(c => `<option value="${c.token}">${c.brand} ****${c.last4} (${c.token.slice(0, 12)}…)</option>`).join('');
+    const ev = await api.audit();
+    $('audit').innerHTML = ev.map(e => `<tr><td>${e.id}</td><td>${new Date(e.createdAt).toLocaleTimeString()}</td><td>${e.action}</td><td>${e.walletId ?? ''}</td><td>${e.amount != null ? rupees(e.amount) : ''}</td><td class="${e.outcome === 'SUCCESS' ? 'ok' : 'bad'}">${e.outcome}</td><td>${(e.detail ?? '').replace(/</g, '&lt;')}</td><td>${e.idempotencyKey ?? ''}</td></tr>`).join('');
+  },
+  async createWallet() { await api.createWallet($('owner').value); $('owner').value = ['Asha', 'Rahul', 'Priya', 'Dev'][Math.floor(Math.random() * 4)]; ui.refresh(); },
+  async tokenise() {
+    const r = await api.tokenise({ cardNumber: $('pan').value, expiryMonth: +$('mm').value, expiryYear: +$('yy').value, cvv: $('cvv').value });
+    if (r.status === 201) cardTokens.push(r.body); ui.show('cardOut', r); ui.refresh();
+  },
+  async topUp() {
+    if (!$('tuWallet').value || !$('tuCard').value) { $('tuOut').textContent = 'Create a wallet and tokenise a card first.'; return; }
+    ui.show('tuOut', await api.topUp($('tuWallet').value, { amount: toPaise($('tuAmt').value), cardToken: $('tuCard').value }, $('tuKey').value)); ui.refresh();
+  },
+  async transfer() {
+    ui.show('trOut', await api.transfer({ fromWalletId: +$('trFrom').value, toWalletId: +$('trTo').value, amount: toPaise($('trAmt').value) }, 'key-' + crypto.randomUUID().slice(0, 18))); ui.refresh();
+  },
+  async race() {
+    const req = { fromWalletId: +$('trFrom').value, toWalletId: +$('trTo').value, amount: toPaise($('trAmt').value) };
+    const rs = await Promise.all(Array.from({ length: 50 }, () => api.transfer(req, 'race-' + crypto.randomUUID().slice(0, 18))));
+    const ok = rs.filter(r => r.status === 201).length, no = rs.filter(r => r.body.error === 'INSUFFICIENT_FUNDS').length;
+    $('trOut').innerHTML = `<span class="ok">${ok} succeeded</span> · <span class="bad">${no} rejected: INSUFFICIENT_FUNDS</span> · other: ${50 - ok - no}\nThe payer's balance never went below ₹0.`;
+    ui.refresh();
+  },
+  setApi() {
+    const v = $('apiBase').value.trim().replace(/\/$/, '');
+    try { localStorage.setItem('walletApi', v); } catch (e) {}
+    api = v ? remote(v) : local; cardTokens.length = 0; ui.mode(); ui.refresh();
+  },
+  mode() { $('mode').innerHTML = api === local ? '🟢 Running in your browser (same rules as the API)' : '🔌 Connected to ' + $('apiBase').value; }
+};
+(function init() {
+  let saved = ''; try { saved = localStorage.getItem('walletApi') || ''; } catch (e) {}
+  $('apiBase').value = saved; api = saved ? remote(saved) : local;
+  ui.newKey('tuKey'); ui.mode(); ui.refresh();
+})();
+</script>
+</body>
+</html>

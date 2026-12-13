@@ -1,0 +1,12 @@
+# PostgreSQL for the "postgres" profile:
+#   docker compose up -d
+#   WALLET_PAN_KEY=$(openssl rand -base64 32) SPRING_PROFILES_ACTIVE=postgres ./gradlew bootRun
+services:
+  wallet-db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: wallet
+      POSTGRES_USER: wallet
+      POSTGRES_PASSWORD: wallet   # local development only
+    ports:
+      - "5433:5432"
