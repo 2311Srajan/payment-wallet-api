@@ -1,5 +1,8 @@
+# MySQL and Redis for the "mysql,redis" profiles:
+#   docker compose up -d wallet-mysql wallet-redis
+#   WALLET_PAN_KEY=$(openssl rand -base64 32) SPRING_PROFILES_ACTIVE=mysql,redis ./gradlew bootRun
 # PostgreSQL for the "postgres" profile:
-#   docker compose up -d
+#   docker compose up -d wallet-db
 #   WALLET_PAN_KEY=$(openssl rand -base64 32) SPRING_PROFILES_ACTIVE=postgres ./gradlew bootRun
 services:
   wallet-db:
@@ -10,3 +13,16 @@ services:
       POSTGRES_PASSWORD: wallet   # local development only
     ports:
       - "5433:5432"
+  wallet-mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: wallet
+      MYSQL_USER: wallet
+      MYSQL_PASSWORD: wallet        # local development only
+      MYSQL_ROOT_PASSWORD: wallet   # local development only
+    ports:
+      - "3307:3306"
+  wallet-redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"

@@ -25,12 +25,15 @@ public class WalletService {
     private final LedgerRepository ledger;
     private final CardTokenRepository cards;
     private final AuditService audit;
+    private final WalletCache cache;
 
-    public WalletService(WalletRepository wallets, LedgerRepository ledger, CardTokenRepository cards, AuditService audit) {
+    public WalletService(WalletRepository wallets, LedgerRepository ledger, CardTokenRepository cards, AuditService audit,
+                         WalletCache cache) {
         this.wallets = wallets;
         this.ledger = ledger;
         this.cards = cards;
         this.audit = audit;
+        this.cache = cache;
     }
 
     @Transactional
@@ -41,12 +44,17 @@ public class WalletService {
         }
         Wallet w = wallets.save(new Wallet(name));
         audit.success("WALLET_CREATED", w.getId(), null, null, null);
+        cache.invalidateAfterCommit(w.getId());
         return toResponse(w);
     }
 
-    @Transactional(readOnly = true)
+    /** Not transactional on purpose: a cache hit should not take a database connection. */
     public WalletResponse get(Long id) {
-        return toResponse(wallets.findById(id).orElseThrow(() -> walletNotFound(id)));
+        return cache.get(id).orElseGet(() -> {
+            WalletResponse loaded = toResponse(wallets.findById(id).orElseThrow(() -> walletNotFound(id)));
+            cache.put(loaded);
+            return loaded;
+        });
     }
 
     @Transactional(readOnly = true)
@@ -72,6 +80,7 @@ public class WalletService {
         LedgerEntry e = ledger.save(new LedgerEntry(w.getId(), EntryType.TOPUP, amount, w.getBalance(), null,
                 card.masked(), idempotencyKey));
         audit.success("TOPUP", w.getId(), amount, card.masked(), idempotencyKey);
+        cache.invalidateAfterCommit(w.getId());
         return new TopUpResult(e.getId(), w.getId(), amount, w.getBalance(), card.masked(), Instant.now());
     }
 
@@ -105,6 +114,7 @@ public class WalletService {
         LedgerEntry in = ledger.save(new LedgerEntry(to.getId(), EntryType.TRANSFER_IN, amount, to.getBalance(),
                 from.getId(), null, idempotencyKey));
         audit.success("TRANSFER", from.getId(), amount, "to wallet " + to.getId(), idempotencyKey);
+        cache.invalidateAfterCommit(from.getId(), to.getId());
         return new TransferResult(out.getId(), in.getId(), from.getId(), to.getId(), amount, from.getBalance(), Instant.now());
     }
 

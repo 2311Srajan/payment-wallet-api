@@ -39,6 +39,13 @@ Money-moving endpoints require an `Idempotency-Key` header. The key is the **pri
 ### Consistent balances
 A transfer locks both wallet rows with `SELECT … FOR UPDATE`, **always in id order**, so two opposite transfers can't deadlock, and the balance check happens while the lock is held. Every movement writes to an append-only **ledger** (`ledger_entries`) with the balance after it.
 
+### Redis cache
+With the `redis` profile, `GET /api/wallets/{id}` uses cache-aside with a 30 s TTL.
+- **Transfers never trust the cache.** They read the balance from the database under a row lock.
+- **Invalidation happens after commit**, so a rolled-back transfer leaves the cache alone.
+- **No stale write-back:** invalidation leaves a 2 s marker and entries are written with `SET NX`, so a slow reader cannot put the old balance back during that time.
+- **Redis is optional:** if it is down, requests are served from the database. If it fails exactly during an invalidation, a read can be stale for up to 30 s.
+
 ### Audit trail
 `audit_events` records every wallet creation, card tokenisation, top-up and transfer. Successful events are written in the same transaction as the money movement; rejected attempts are written in their own transaction after the rollback, with the reason (e.g. `INSUFFICIENT_FUNDS`). The ledger and audit entities are Hibernate `@Immutable` and their repositories expose no update or delete methods.
 
@@ -59,7 +66,10 @@ This is a learning project that applies these principles; it is not a PCI-certif
 - insufficient funds is rejected and shows up in the audit log
 - stored card numbers are encrypted, there is no CVV field, and no card number appears in the ledger or audit log
 
-The tests run in GitHub Actions on every push.
+- cached reads, invalidation after top-ups and transfers, and no stale write-back (these need the `redis` profile)
+- the API keeps working when Redis is unreachable
+
+GitHub Actions runs the suite on every push, once on H2 and once on real MySQL 8.4 and Redis 7.
 
 ## Run locally
 Prerequisite: JDK 17.
@@ -68,8 +78,13 @@ Prerequisite: JDK 17.
 ```
 With PostgreSQL:
 ```bash
-docker compose up -d
+docker compose up -d wallet-db
 WALLET_PAN_KEY=$(openssl rand -base64 32) SPRING_PROFILES_ACTIVE=postgres ./gradlew bootRun
+```
+With MySQL and the Redis cache:
+```bash
+docker compose up -d wallet-mysql wallet-redis
+WALLET_PAN_KEY=$(openssl rand -base64 32) SPRING_PROFILES_ACTIVE=mysql,redis ./gradlew bootRun
 ```
 Try it:
 ```bash
@@ -82,4 +97,4 @@ curl -s -X POST localhost:8081/api/wallets/1/topups -H 'Content-Type: applicatio
 Run the last command twice: the second response is replayed and the balance stays ₹500.
 
 ## Stack
-Java 17 · Spring Boot 3.2 (Web, Data JPA) · Hibernate · H2 / PostgreSQL · JUnit 5 · Gradle · Docker Compose · GitHub Actions
+Java 17 · Spring Boot 3.2 (Web, Data JPA) · Hibernate · H2 / MySQL / PostgreSQL · Redis · JUnit 5 · Gradle · Docker Compose · GitHub Actions
