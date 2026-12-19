@@ -61,6 +61,40 @@ This is a learning project that applies these principles; it is not a PCI-certif
 
 The tests run in GitHub Actions on every push.
 
+## Performance tests (JMeter)
+`jmeter/wallet-api.jmx` creates and funds 200 wallets, then sends a mix of 50% balance checks, 30% transfers and 20% top-ups. Every response code is asserted and every write uses a fresh `Idempotency-Key`.
+
+```bash
+./jmeter/run.sh load      # 50 users, 30 s ramp-up, 2 min hold; fails over p95 200 ms or 1% errors
+./jmeter/run.sh stress    # 50 to 800 users with no think time, to find the limit
+```
+The [Performance workflow](.github/workflows/performance.yml) runs both on PostgreSQL and uploads JMeter's HTML reports.
+
+**Load test** (50 users with 200-400 ms think time, 19 Dec 2026): passed.
+
+| Request | Requests | p50 ms | p95 ms | p99 ms | Errors |
+|---|---|---|---|---|---|
+| **All** (75 req/s) | 11,226 | 3 | 5 | 8 | 0% |
+| GET balance | 5,609 | 1 | 2 | 3 | 0% |
+| POST top-up | 2,248 | 3 | 5 | 8 | 0% |
+| POST transfer | 3,369 | 4 | 7 | 11 | 0% |
+
+**Stress test** (no think time, 50 s per step):
+
+| Users | Req/s | p50 ms | p95 ms | p99 ms | Errors |
+|---|---|---|---|---|---|
+| 50 | 1,492 | 26 | 72 | 104 | 0% |
+| 100 | 1,560 | 45 | 149 | 214 | 0% |
+| 200 | 1,529 | 87 | 314 | 461 | 0% |
+| 400 | 1,504 | 210 | 513 | 727 | 0% |
+| 800 | 1,494 | 477 | 808 | 1,050 | 0% |
+
+**What it shows:** throughput stops growing at about 1,500 req/s. Beyond 50 users, extra users only wait longer, and p95 passes 200 ms somewhere between 100 and 200 users. Nothing failed, even at 800 users.
+
+**Money check:** after both runs, `jmeter/check_money.sql` found 118,006 transfers with a net change of 0, every balance total matching the ledger, and no negative wallet.
+
+**Limits:** JMeter, the API and PostgreSQL shared one 4-CPU GitHub runner, so these numbers are for comparing changes, not a production capacity figure. The cause of the 1,500 req/s ceiling has not been profiled yet.
+
 ## Run locally
 Prerequisite: JDK 17.
 ```bash
@@ -82,4 +116,4 @@ curl -s -X POST localhost:8081/api/wallets/1/topups -H 'Content-Type: applicatio
 Run the last command twice: the second response is replayed and the balance stays ₹500.
 
 ## Stack
-Java 17 · Spring Boot 3.2 (Web, Data JPA) · Hibernate · H2 / PostgreSQL · JUnit 5 · Gradle · Docker Compose · GitHub Actions
+Java 17 · Spring Boot 3.2 (Web, Data JPA) · Hibernate · H2 / PostgreSQL · JUnit 5 · JMeter · Gradle · Docker Compose · GitHub Actions

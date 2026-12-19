@@ -1,0 +1,70 @@
+name: Performance (JMeter)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['jmeter/**', '.github/workflows/performance.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  jmeter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: wallet
+          POSTGRES_USER: wallet
+          POSTGRES_PASSWORD: wallet
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U wallet" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      JMETER_VERSION: 5.6.3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install JMeter
+        run: |
+          base=https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-$JMETER_VERSION.tgz
+          curl -fsSLO "$base" && curl -fsSLO "$base.sha512"
+          sha512sum -c "apache-jmeter-$JMETER_VERSION.tgz.sha512"
+          tar xzf "apache-jmeter-$JMETER_VERSION.tgz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/apache-jmeter-$JMETER_VERSION/bin" >> "$GITHUB_PATH"
+      - name: Build and start the API on PostgreSQL
+        run: |
+          chmod +x gradlew && ./gradlew -q bootJar
+          WALLET_PAN_KEY=$(openssl rand -base64 32) SPRING_PROFILES_ACTIVE=postgres \
+            nohup java -jar build/libs/*.jar > api.log 2>&1 &
+          curl -s -o /dev/null --retry 40 --retry-delay 2 --retry-all-errors http://localhost:8081/api/wallets/1
+      - name: Load test
+        run: ./jmeter/run.sh load | tee load.md
+      - name: Stress test
+        if: ${{ !cancelled() }}
+        run: ./jmeter/run.sh stress | tee stress.md
+      - name: Check that no money was lost
+        if: ${{ !cancelled() }}
+        run: |
+          PGPASSWORD=wallet psql -h localhost -p 5433 -U wallet wallet -AtF ' ' -f jmeter/check_money.sql | tee money.txt
+          read -r transfers net diff negative < money.txt
+          echo "$transfers transfers, net $net, balance minus ledger $diff, negative wallets $negative" >> load.md
+          test "$transfers" -gt 0 && test "$net" = 0 && test "$diff" = 0 && test "$negative" = 0
+      - name: Summary
+        if: always()
+        run: |
+          { echo '## Load'; grep -E '^(\||Thresholds|[0-9]+ transfers)' load.md || true
+            echo; echo '## Stress'; grep -E '^\|' stress.md || true; } | tee summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jmeter-results
+          path: |
+            jmeter/results/
+            api.log
