@@ -1,0 +1,33 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.3)
+
+2026-12-19T16:55:25.397Z  INFO 3068 --- [           main] com.srajan.wallet.WalletApplication      : Starting WalletApplication v1.0.0 using Java 17.0.21.1 with PID 3068 (/home/runner/work/payment-wallet-api/payment-wallet-api/build/libs/payment-wallet-api-1.0.0.jar started by runner in /home/runner/work/payment-wallet-api/payment-wallet-api)
+2026-12-19T16:55:25.406Z  INFO 3068 --- [           main] com.srajan.wallet.WalletApplication      : The following 1 profile is active: "postgres"
+2026-12-19T16:55:26.218Z  INFO 3068 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-19T16:55:26.296Z  INFO 3068 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 69 ms. Found 5 JPA repository interfaces.
+2026-12-19T16:55:26.926Z  INFO 3068 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8081 (http)
+2026-12-19T16:55:26.935Z  INFO 3068 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-19T16:55:26.936Z  INFO 3068 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-12-19T16:55:26.966Z  INFO 3068 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-19T16:55:26.968Z  INFO 3068 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1440 ms
+2026-12-19T16:55:27.097Z  INFO 3068 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-19T16:55:27.133Z  INFO 3068 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-12-19T16:55:27.156Z  INFO 3068 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-19T16:55:27.341Z  INFO 3068 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-19T16:55:27.365Z  INFO 3068 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-19T16:55:27.546Z  INFO 3068 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4bbf38b8
+2026-12-19T16:55:27.548Z  INFO 3068 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-19T16:55:28.536Z  INFO 3068 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-19T16:55:28.587Z  INFO 3068 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-19T16:55:28.936Z  INFO 3068 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-19T16:55:29.721Z  INFO 3068 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8081 (http) with context path ''
+2026-12-19T16:55:29.731Z  INFO 3068 --- [           main] com.srajan.wallet.WalletApplication      : Started WalletApplication in 4.986 seconds (process running for 5.537)
+2026-12-19T16:55:30.248Z  INFO 3068 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-19T16:55:30.248Z  INFO 3068 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-19T16:55:30.249Z  INFO 3068 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms

@@ -1,0 +1,254 @@
+2026-12-19 16:55:31,597 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-19 16:55:31,723 INFO o.a.j.JMeter: Loading user properties from: /home/runner/work/_temp/apache-jmeter-5.6.3/bin/user.properties
+2026-12-19 16:55:31,723 INFO o.a.j.JMeter: Loading system properties from: /home/runner/work/_temp/apache-jmeter-5.6.3/bin/system.properties
+2026-12-19 16:55:31,724 INFO o.a.j.JMeter: Setting JMeter property: host=localhost
+2026-12-19 16:55:31,724 INFO o.a.j.JMeter: Setting JMeter property: port=8081
+2026-12-19 16:55:31,724 INFO o.a.j.JMeter: Setting JMeter property: users=50
+2026-12-19 16:55:31,724 INFO o.a.j.JMeter: Setting JMeter property: rampup=30
+2026-12-19 16:55:31,724 INFO o.a.j.JMeter: Setting JMeter property: duration=150
+2026-12-19 16:55:31,724 INFO o.a.j.JMeter: Setting JMeter property: think=200
+2026-12-19 16:55:31,731 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-19 16:55:31,731 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-19 16:55:31,731 INFO o.a.j.JMeter: java.version=17.0.21.1
+2026-12-19 16:55:31,731 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-19 16:55:31,731 INFO o.a.j.JMeter: os.name=Linux
+2026-12-19 16:55:31,731 INFO o.a.j.JMeter: os.arch=amd64
+2026-12-19 16:55:31,731 INFO o.a.j.JMeter: os.version=7.0.0-1024-azure
+2026-12-19 16:55:31,731 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-19 16:55:31,731 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-19 16:55:31,732 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-19 16:55:31,732 INFO o.a.j.JMeter: Available Processors =4
+2026-12-19 16:55:31,750 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-19 16:55:31,751 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-19 16:55:31,751 INFO o.a.j.JMeter: JMeterHome=/home/runner/work/_temp/apache-jmeter-5.6.3
+2026-12-19 16:55:31,752 INFO o.a.j.JMeter: user.dir  =/home/runner/work/payment-wallet-api/payment-wallet-api/jmeter
+2026-12-19 16:55:31,752 INFO o.a.j.JMeter: PWD       =/home/runner/work/payment-wallet-api/payment-wallet-api/jmeter
+2026-12-19 16:55:31,752 INFO o.a.j.JMeter: IP: 10.1.0.117 Name: runnervmee2he FullName: runnervmee2he.oxhzpkdf3h0unpfwch4ondxwpc.dx.internal.cloudapp.net
+2026-12-19 16:55:31,765 INFO o.a.j.JMeter: Setting property 'jmeter.reportgenerator.outputdir' to:'/home/runner/work/payment-wallet-api/payment-wallet-api/jmeter/results/load-html'
+2026-12-19 16:55:31,767 INFO o.a.j.s.FileServer: Default base='/home/runner/work/payment-wallet-api/payment-wallet-api/jmeter'
+2026-12-19 16:55:31,768 INFO o.a.j.s.FileServer: Set new base='/home/runner/work/payment-wallet-api/payment-wallet-api/jmeter'
+2026-12-19 16:55:32,056 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-19 16:55:32,082 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-19 16:55:32,085 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-19 16:55:32,088 INFO o.a.j.s.SaveService: Loading file: wallet-api.jmx
+2026-12-19 16:55:32,144 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-19 16:55:32,144 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-19 16:55:32,144 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-19 16:55:32,144 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-19 16:55:32,144 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-19 16:55:32,144 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-19 16:55:32,188 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-19 16:55:32,195 INFO o.a.j.r.d.ReportGenerator: ReportGenerator will use for Parsing the separator: ','
+2026-12-19 16:55:32,196 INFO o.a.j.r.d.ReportGenerator: Will generate report at end of test from  results file: results/load.jtl
+2026-12-19 16:55:32,196 INFO o.a.j.r.d.ReportGenerator: Reading report generator properties from: /home/runner/work/_temp/apache-jmeter-5.6.3/bin/reportgenerator.properties
+2026-12-19 16:55:32,196 INFO o.a.j.r.d.ReportGenerator: Merging with JMeter properties
+2026-12-19 16:55:32,199 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.temp_dir' not found, using default value 'temp' instead.
+2026-12-19 16:55:32,200 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.apdex_per_transaction' not found, using default value 'null' instead.
+2026-12-19 16:55:32,201 INFO o.a.j.r.c.ReportGeneratorConfiguration: apdex_per_transaction is empty, not APDEX per transaction customization
+2026-12-19 16:55:32,201 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.sample_filter' not found, using default value 'null' instead.
+2026-12-19 16:55:32,201 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.report_title' not found, using default value 'null' instead.
+2026-12-19 16:55:32,201 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.start_date' not found, using default value 'null' instead.
+2026-12-19 16:55:32,201 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.end_date' not found, using default value 'null' instead.
+2026-12-19 16:55:32,201 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.date_format' not found, using default value 'null' instead.
+2026-12-19 16:55:32,201 INFO o.a.j.r.c.ReportGeneratorConfiguration: Will use date range start date: null, end date: null
+2026-12-19 16:55:32,204 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.totalTPS.exclude_controllers' not found, using default value 'false' instead.
+2026-12-19 16:55:32,204 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.activeThreadsOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-19 16:55:32,204 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.timeVsThreads.exclude_controllers' not found, using default value 'false' instead.
+2026-12-19 16:55:32,204 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimeDistribution.exclude_controllers' not found, using default value 'false' instead.
+2026-12-19 16:55:32,204 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.transactionsPerSecond.exclude_controllers' not found, using default value 'false' instead.
+2026-12-19 16:55:32,205 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentiles.exclude_controllers' not found, using default value 'false' instead.
+2026-12-19 16:55:32,205 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentilesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-19 16:55:32,205 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-19 16:55:32,205 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.connectTimeOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-19 16:55:32,205 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.latenciesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-19 16:55:32,206 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.filters_only_sample_series' not found, using default value 'true' instead.
+2026-12-19 16:55:32,206 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.series_filter' not found, using default value '' instead.
+2026-12-19 16:55:32,206 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.show_controllers_only' not found, using default value 'false' instead.
+2026-12-19 16:55:32,207 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.filters_only_sample_series' not found, using default value 'true' instead.
+2026-12-19 16:55:32,207 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.series_filter' not found, using default value '' instead.
+2026-12-19 16:55:32,207 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.show_controllers_only' not found, using default value 'false' instead.
+2026-12-19 16:55:32,221 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-19 16:55:32,222 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-19 16:55:32,222 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-19 16:55:32,226 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-19 16:55:32,226 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-19 16:55:32,533 INFO o.a.j.JMeter: Running test (1797699332533)
+2026-12-19 16:55:32,535 INFO o.a.j.e.StandardJMeterEngine: Starting setUp thread groups
+2026-12-19 16:55:32,535 INFO o.a.j.e.StandardJMeterEngine: Starting setUp ThreadGroup: 1 : Set up funded wallets 
+2026-12-19 16:55:32,535 INFO o.a.j.e.StandardJMeterEngine: Starting 1 threads for group Set up funded wallets.
+2026-12-19 16:55:32,535 INFO o.a.j.e.StandardJMeterEngine: Test will stop on error
+2026-12-19 16:55:32,535 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=1 ramp-up=1 delayedStart=false
+2026-12-19 16:55:32,537 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-19 16:55:32,538 INFO o.a.j.e.StandardJMeterEngine: Waiting for all setup thread groups to exit
+2026-12-19 16:55:32,539 INFO o.a.j.t.JMeterThread: Thread started: Set up funded wallets 1-1
+2026-12-19 16:55:33,076 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = runnervmee2he
+2026-12-19 16:55:33,081 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-19 16:55:33,081 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-19 16:55:33,082 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-19 16:55:33,082 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-19 16:55:33,082 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-19 16:55:33,329 INFO o.a.j.r.Summariser: summary +      1 in 00:00:01 =    1.3/s Avg:   140 Min:   140 Max:   140 Err:     0 (0.00%) Active: 1 Started: 1 Finished: 0
+2026-12-19 16:55:36,354 INFO o.a.j.t.JMeterThread: Thread is done: Set up funded wallets 1-1
+2026-12-19 16:55:36,354 INFO o.a.j.t.JMeterThread: Thread finished: Set up funded wallets 1-1
+2026-12-19 16:55:36,355 INFO o.a.j.e.StandardJMeterEngine: All Setup Threads have ended
+2026-12-19 16:55:36,382 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Wallet users
+2026-12-19 16:55:36,382 INFO o.a.j.e.StandardJMeterEngine: Starting 50 threads for group Wallet users.
+2026-12-19 16:55:36,382 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-19 16:55:36,382 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=50 ramp-up=30 delayedStart=false
+2026-12-19 16:55:36,384 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-1
+2026-12-19 16:55:36,450 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-19 16:55:36,450 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-19 16:55:36,984 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-2
+2026-12-19 16:55:37,584 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-3
+2026-12-19 16:55:38,183 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-4
+2026-12-19 16:55:38,783 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-5
+2026-12-19 16:55:39,384 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-6
+2026-12-19 16:55:39,984 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-7
+2026-12-19 16:55:40,583 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-8
+2026-12-19 16:55:41,183 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-9
+2026-12-19 16:55:41,783 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-10
+2026-12-19 16:55:42,384 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-11
+2026-12-19 16:55:42,987 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-12
+2026-12-19 16:55:43,586 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-13
+2026-12-19 16:55:44,185 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-14
+2026-12-19 16:55:44,785 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-15
+2026-12-19 16:55:45,384 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-16
+2026-12-19 16:55:45,983 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-17
+2026-12-19 16:55:46,584 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-18
+2026-12-19 16:55:47,183 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-19
+2026-12-19 16:55:47,784 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-20
+2026-12-19 16:55:48,383 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-21
+2026-12-19 16:55:48,983 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-22
+2026-12-19 16:55:49,583 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-23
+2026-12-19 16:55:50,183 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-24
+2026-12-19 16:55:50,783 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-25
+2026-12-19 16:55:51,384 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-26
+2026-12-19 16:55:51,985 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-27
+2026-12-19 16:55:52,584 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-28
+2026-12-19 16:55:53,185 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-29
+2026-12-19 16:55:53,786 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-30
+2026-12-19 16:55:54,384 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-31
+2026-12-19 16:55:54,988 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-32
+2026-12-19 16:55:55,586 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-33
+2026-12-19 16:55:56,185 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-34
+2026-12-19 16:55:56,784 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-35
+2026-12-19 16:55:57,385 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-36
+2026-12-19 16:55:57,986 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-37
+2026-12-19 16:55:58,583 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-38
+2026-12-19 16:55:59,186 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-39
+2026-12-19 16:55:59,788 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-40
+2026-12-19 16:56:00,010 INFO o.a.j.r.Summariser: summary +   1164 in 00:00:27 =   43.6/s Avg:     4 Min:     1 Max:   119 Err:     0 (0.00%) Active: 40 Started: 40 Finished: 0
+2026-12-19 16:56:00,010 INFO o.a.j.r.Summariser: summary =   1165 in 00:00:27 =   42.4/s Avg:     5 Min:     1 Max:   140 Err:     0 (0.00%)
+2026-12-19 16:56:00,386 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-41
+2026-12-19 16:56:00,988 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-42
+2026-12-19 16:56:01,583 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-43
+2026-12-19 16:56:02,183 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-44
+2026-12-19 16:56:02,784 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-45
+2026-12-19 16:56:03,384 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-46
+2026-12-19 16:56:03,985 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-47
+2026-12-19 16:56:04,585 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-48
+2026-12-19 16:56:05,183 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-49
+2026-12-19 16:56:05,784 INFO o.a.j.t.JMeterThread: Thread started: Wallet users 1-50
+2026-12-19 16:56:30,021 INFO o.a.j.r.Summariser: summary +   2435 in 00:00:30 =   81.1/s Avg:     2 Min:     0 Max:    27 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-19 16:56:30,021 INFO o.a.j.r.Summariser: summary =   3600 in 00:00:57 =   62.6/s Avg:     3 Min:     0 Max:   140 Err:     0 (0.00%)
+2026-12-19 16:57:00,006 INFO o.a.j.r.Summariser: summary +   2494 in 00:00:30 =   83.2/s Avg:     2 Min:     0 Max:     9 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-19 16:57:00,007 INFO o.a.j.r.Summariser: summary =   6094 in 00:01:27 =   69.7/s Avg:     3 Min:     0 Max:   140 Err:     0 (0.00%)
+2026-12-19 16:57:30,012 INFO o.a.j.r.Summariser: summary +   2496 in 00:00:30 =   83.2/s Avg:     2 Min:     0 Max:    16 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-19 16:57:30,013 INFO o.a.j.r.Summariser: summary =   8590 in 00:01:57 =   73.1/s Avg:     2 Min:     0 Max:   140 Err:     0 (0.00%)
+2026-12-19 16:58:00,006 INFO o.a.j.r.Summariser: summary +   2503 in 00:00:30 =   83.5/s Avg:     2 Min:     0 Max:    39 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-19 16:58:00,006 INFO o.a.j.r.Summariser: summary =  11093 in 00:02:27 =   75.2/s Avg:     2 Min:     0 Max:   140 Err:     0 (0.00%)
+2026-12-19 16:58:06,122 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-36
+2026-12-19 16:58:06,126 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-11
+2026-12-19 16:58:06,131 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-13
+2026-12-19 16:58:06,164 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-24
+2026-12-19 16:58:06,166 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-7
+2026-12-19 16:58:06,190 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-25
+2026-12-19 16:58:06,200 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-2
+2026-12-19 16:58:06,208 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-22
+2026-12-19 16:58:06,209 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-23
+2026-12-19 16:58:06,210 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-31
+2026-12-19 16:58:06,212 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-27
+2026-12-19 16:58:06,214 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-21
+2026-12-19 16:58:06,216 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-19
+2026-12-19 16:58:06,222 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-29
+2026-12-19 16:58:06,226 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-4
+2026-12-19 16:58:06,230 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-33
+2026-12-19 16:58:06,231 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-3
+2026-12-19 16:58:06,231 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-18
+2026-12-19 16:58:06,233 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-44
+2026-12-19 16:58:06,235 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-9
+2026-12-19 16:58:06,236 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-15
+2026-12-19 16:58:06,237 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-35
+2026-12-19 16:58:06,245 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-32
+2026-12-19 16:58:06,250 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-43
+2026-12-19 16:58:06,256 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-28
+2026-12-19 16:58:06,257 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-12
+2026-12-19 16:58:06,262 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-17
+2026-12-19 16:58:06,264 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-1
+2026-12-19 16:58:06,265 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-30
+2026-12-19 16:58:06,265 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-16
+2026-12-19 16:58:06,266 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-6
+2026-12-19 16:58:06,270 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-41
+2026-12-19 16:58:06,276 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-5
+2026-12-19 16:58:06,281 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-10
+2026-12-19 16:58:06,293 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-38
+2026-12-19 16:58:06,295 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-40
+2026-12-19 16:58:06,301 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-34
+2026-12-19 16:58:06,325 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-47
+2026-12-19 16:58:06,330 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-50
+2026-12-19 16:58:06,330 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-45
+2026-12-19 16:58:06,340 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-42
+2026-12-19 16:58:06,341 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-8
+2026-12-19 16:58:06,353 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-20
+2026-12-19 16:58:06,361 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-39
+2026-12-19 16:58:06,378 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-49
+2026-12-19 16:58:06,385 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-46
+2026-12-19 16:58:06,385 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-37
+2026-12-19 16:58:06,386 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-14
+2026-12-19 16:58:06,391 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-26
+2026-12-19 16:58:06,418 INFO o.a.j.t.JMeterThread: Thread finished: Wallet users 1-48
+2026-12-19 16:58:06,419 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-19 16:58:06,421 INFO o.a.j.r.Summariser: summary +    534 in 00:00:06 =   83.2/s Avg:     2 Min:     0 Max:     6 Err:     0 (0.00%) Active: 0 Started: 50 Finished: 50
+2026-12-19 16:58:06,421 INFO o.a.j.r.Summariser: summary =  11627 in 00:02:34 =   75.6/s Avg:     2 Min:     0 Max:   140 Err:     0 (0.00%)
+2026-12-19 16:58:06,422 INFO o.a.j.JMeter: Generating Dashboard
+2026-12-19 16:58:06,422 INFO o.a.j.r.d.ReportGenerator: Flushing result collector before report Generation
+2026-12-19 16:58:06,431 INFO o.a.j.r.p.NormalizerSampleConsumer: Using format, 'ms', to parse timeStamp field
+2026-12-19 16:58:06,843 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): beginDate produced 0 samples
+2026-12-19 16:58:06,843 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): endDate produced 0 samples
+2026-12-19 16:58:06,845 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ApdexSummaryConsumer#stopProducing(): apdexSummary produced 0 samples
+2026-12-19 16:58:06,845 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.RequestsSummaryConsumer#stopProducing(): requestsSummary produced 0 samples
+2026-12-19 16:58:06,858 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.StatisticsSummaryConsumer#stopProducing(): statisticsSummary produced 0 samples
+2026-12-19 16:58:06,861 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.Top5ErrorsBySamplerConsumer#stopProducing(): top5ErrorsBySampler produced 0 samples
+2026-12-19 16:58:06,861 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ErrorsSummaryConsumer#stopProducing(): errorsSummary produced 0 samples
+2026-12-19 16:58:06,861 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.HitsPerSecondGraphConsumer#stopProducing(): hitsPerSecond produced 0 samples
+2026-12-19 16:58:06,949 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyVSRequestGraphConsumer#stopProducing(): latencyVsRequest produced 0 samples
+2026-12-19 16:58:06,951 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.SyntheticResponseTimeDistributionGraphConsumer#stopProducing(): syntheticResponseTimeDistribution produced 0 samples
+2026-12-19 16:58:06,951 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.BytesThroughputGraphConsumer#stopProducing(): bytesThroughputOverTime produced 0 samples
+2026-12-19 16:58:06,951 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.CodesPerSecondGraphConsumer#stopProducing(): codesPerSecond produced 0 samples
+2026-12-19 16:58:06,991 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeVSRequestGraphConsumer#stopProducing(): responseTimeVsRequest produced 0 samples
+2026-12-19 16:58:06,992 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): startIntervalControlerFilter produced 81389 samples
+2026-12-19 16:58:06,992 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TotalTPSGraphConsumer#stopProducing(): totalTPS produced 0 samples
+2026-12-19 16:58:06,992 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ActiveThreadsGraphConsumer#stopProducing(): activeThreadsOverTime produced 0 samples
+2026-12-19 16:58:06,992 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TimeVSThreadGraphConsumer#stopProducing(): timeVsThreads produced 0 samples
+2026-12-19 16:58:06,993 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeDistributionGraphConsumer#stopProducing(): responseTimeDistribution produced 0 samples
+2026-12-19 16:58:06,993 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TransactionsPerSecondGraphConsumer#stopProducing(): transactionsPerSecond produced 0 samples
+2026-12-19 16:58:06,993 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesGraphConsumer#stopProducing(): responseTimePercentiles produced 0 samples
+2026-12-19 16:58:06,995 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesOverTimeGraphConsumer#stopProducing(): responseTimePercentilesOverTime produced 0 samples
+2026-12-19 16:58:06,998 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeOverTimeGraphConsumer#stopProducing(): responseTimesOverTime produced 0 samples
+2026-12-19 16:58:06,998 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ConnectTimeOverTimeGraphConsumer#stopProducing(): connectTimeOverTime produced 0 samples
+2026-12-19 16:58:06,998 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyOverTimeGraphConsumer#stopProducing(): latenciesOverTime produced 0 samples
+2026-12-19 16:58:06,998 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): nameFilter produced 174405 samples
+2026-12-19 16:58:06,998 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): dateRangeFilter produced 34881 samples
+2026-12-19 16:58:06,998 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.NormalizerSampleConsumer#stopProducing(): normalizer produced 11627 samples
+2026-12-19 16:58:06,999 INFO o.a.j.r.p.CsvFileSampleSource: produce(): 11627 samples produced in 550ms on channel 0
+2026-12-19 16:58:06,999 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'json' of className:'org.apache.jmeter.report.dashboard.JsonExporter'
+2026-12-19 16:58:07,053 INFO o.a.j.r.d.JsonExporter: Found data for consumer statisticsSummary in context
+2026-12-19 16:58:07,053 INFO o.a.j.r.d.JsonExporter: Creating statistics for overall
+2026-12-19 16:58:07,053 INFO o.a.j.r.d.JsonExporter: Creating statistics for other transactions
+2026-12-19 16:58:07,054 INFO o.a.j.r.d.JsonExporter: Checking output folder
+2026-12-19 16:58:07,054 INFO o.a.j.r.d.JsonExporter: Writing statistics JSON to /home/runner/work/payment-wallet-api/payment-wallet-api/jmeter/results/load-html/statistics.json
+2026-12-19 16:58:07,089 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'html' of className:'org.apache.jmeter.report.dashboard.HtmlTemplateExporter'
+2026-12-19 16:58:07,091 INFO o.a.j.r.d.HtmlTemplateExporter: Will generate dashboard in folder: /home/runner/work/payment-wallet-api/payment-wallet-api/jmeter/results/load-html
+2026-12-19 16:58:07,199 INFO o.a.j.r.d.HtmlTemplateExporter: Report will be generated in: /home/runner/work/payment-wallet-api/payment-wallet-api/jmeter/results/load-html, creating folder structure
+2026-12-19 16:58:07,201 INFO o.a.j.r.d.TemplateVisitor: Copying folder from '/home/runner/work/_temp/apache-jmeter-5.6.3/bin/report-template' to '/home/runner/work/payment-wallet-api/payment-wallet-api/jmeter/results/load-html', got message: /home/runner/work/payment-wallet-api/payment-wallet-api/jmeter/results/load-html, found non empty folder with following content [/home/runner/work/payment-wallet-api/payment-wallet-api/jmeter/results/load-html/statistics.json], will be ignored
+2026-12-19 16:58:07,391 INFO o.a.j.JMeter: Dashboard generated
