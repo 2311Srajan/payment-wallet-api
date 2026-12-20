@@ -95,6 +95,27 @@ The [Performance workflow](.github/workflows/performance.yml) runs both on Postg
 
 **Limits:** JMeter, the API and PostgreSQL shared one 4-CPU GitHub runner, so these numbers are for comparing changes, not a production capacity figure. The cause of the 1,500 req/s ceiling has not been profiled yet.
 
+## Operations: monitoring, recovery drills and patching
+
+[`ops/`](ops/) runs the API with Prometheus, Grafana and a synthetic customer. The [Operations workflow](.github/workflows/ops.yml) starts all of it, breaks it on purpose and checks the recovery. It runs on every change and every Monday.
+
+| Check | Result on 20 Dec 2026 |
+|---|---|
+| **Incident drill:** stop the database | Alert after 23 s; all clear 15 s after the database restart |
+| **Disaster recovery drill:** delete the database and its disk, restore the backup | Working again in 8.5 s (RTO); data matches the backup |
+| Payments lost in that drill | The 20 transfers made after the backup (RPO = time since the last backup) |
+| **Patching:** high or critical vulnerabilities with a fix (Grype) | **68 before, 0 after** |
+| **Control checks** | 7 of 7 pass |
+
+- **Synthetic monitoring** ([synthetic.py](ops/synthetic.py)): every 5 seconds it tops up a wallet, repeats the same request and checks that the money arrived once.
+- **Alerts** ([alerts.yml](ops/prometheus/alerts.yml)): four rules, each with a [runbook](ops/RUNBOOK.md) entry. `promtool` tests two of them.
+- **Control checks** ([controls.py](ops/controls.py)): no card number or CVV in any table, rejected payments are audited, balances match the ledger, metrics stay off the public port, sensitive endpoints are off, no root user.
+- **Patching:** the build fails on a high or critical vulnerability that has a fix. Dependabot suggests updates every week.
+
+**Bug this found:** unknown URLs returned 500 instead of 404, so a mistyped link could have set off the error-rate alert. Fixed, with a test.
+
+**Limits:** this is a demo on one machine with a tiny database, so a real restore would take much longer. Backups are taken by the drill, not on a schedule. Losing less data would need WAL archiving. The control checks are not a PCI DSS audit.
+
 ## Run locally
 Prerequisite: JDK 17.
 ```bash
@@ -116,4 +137,4 @@ curl -s -X POST localhost:8081/api/wallets/1/topups -H 'Content-Type: applicatio
 Run the last command twice: the second response is replayed and the balance stays ₹500.
 
 ## Stack
-Java 17 · Spring Boot 3.2 (Web, Data JPA) · Hibernate · H2 / PostgreSQL · JUnit 5 · JMeter · Gradle · Docker Compose · GitHub Actions
+Java 17 · Spring Boot 3.5 (Web, Data JPA, Actuator) · Hibernate · H2 / PostgreSQL · JUnit 5 · JMeter · Prometheus · Grafana · Gradle · Docker Compose · GitHub Actions

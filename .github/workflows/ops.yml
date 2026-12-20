@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   pull_request:
   push:
-    branches: [main, ops]
+    branches: [main]
   schedule:
     - cron: "17 3 * * 1" # Weekly: new vulnerabilities appear without a code change.
 
