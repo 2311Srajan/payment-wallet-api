@@ -61,7 +61,7 @@ jobs:
         run: |
           { echo '## Load'; grep -E '^(\||Thresholds|[0-9]+ transfers)' load.md || true
             echo; echo '## Stress'; grep -E '^\|' stress.md || true; } | tee summary.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: jmeter-results

@@ -40,7 +40,7 @@ jobs:
       - name: Logs
         if: failure()
         run: docker compose -f ops/docker-compose.yml logs --tail 80
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: drill-results, path: ops/results/*.json }
 
