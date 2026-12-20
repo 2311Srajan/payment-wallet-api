@@ -231,6 +231,12 @@ class WalletApiTest {
 
     // ---------- concurrency helper ----------
 
+    @Test
+    void wrongUrlOrMethodIsTheCallersErrorNotOurs() {
+        assertEquals(HttpStatus.NOT_FOUND, post("/api/nothing-here", Map.of(), null).getStatusCode());
+        assertEquals(HttpStatus.METHOD_NOT_ALLOWED, post("/api/audit", Map.of(), null).getStatusCode());
+    }
+
     private interface Call { int run(int i) throws Exception; }
 
     private static List<Integer> race(int n, Call call) throws Exception {

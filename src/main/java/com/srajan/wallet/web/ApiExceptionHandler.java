@@ -28,6 +28,11 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> unexpected(Exception e) {
+        // Spring's own errors, such as an unknown path (404) or a wrong method (405), know their status.
+        if (e instanceof org.springframework.web.ErrorResponse known && known.getStatusCode().is4xxClientError()) {
+            return ResponseEntity.status(known.getStatusCode())
+                    .body(new ErrorResponse("INVALID_REQUEST", "no such endpoint, or the request is not valid for it"));
+        }
         // Log the type only: request data could contain card details.
         log.error("Unhandled error: {}", e.getClass().getName());
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ErrorResponse("INTERNAL_ERROR", "unexpected error"));

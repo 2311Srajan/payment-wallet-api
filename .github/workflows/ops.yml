@@ -25,7 +25,7 @@ jobs:
           prom/prometheus:v3.17.0 test rules alerts_test.yml
       - name: Start the API with monitoring
         run: |
-          chmod +x gradlew && ./gradlew -q bootJar
+          chmod +x gradlew && ./gradlew build
           export WALLET_PAN_KEY=$(openssl rand -base64 32)
           echo "WALLET_PAN_KEY=$WALLET_PAN_KEY" >> "$GITHUB_ENV"
           docker compose -f ops/docker-compose.yml up -d --build
@@ -54,4 +54,15 @@ jobs:
       - name: Fail on a high or critical vulnerability that has a fix
         run: >-
           docker run --rm -v "$PWD/build/libs:/libs:ro" anchore/grype:v0.124.0
-          /libs/payment-wallet-api-1.0.0.jar --only-fixed --fail-on high
+          /libs/payment-wallet-api-1.0.0.jar --only-fixed --by-cve --fail-on high
+
+  before:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - run: |
+          sed -i "s/boot' version '[^']*'/boot' version '3.2.3'/" build.gradle
+          chmod +x gradlew && ./gradlew -q bootJar
+          docker run --rm -v "$PWD/build/libs:/libs:ro" anchore/grype:v0.124.0 /libs/payment-wallet-api-1.0.0.jar --only-fixed --by-cve
