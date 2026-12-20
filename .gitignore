@@ -5,3 +5,5 @@ build/
 .DS_Store
 .env
 jmeter/results/
+ops/results/
+__pycache__/

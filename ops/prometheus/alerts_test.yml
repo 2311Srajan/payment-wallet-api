@@ -1,0 +1,36 @@
+# promtool test rules alerts_test.yml
+rule_files: [alerts.yml]
+evaluation_interval: 5s
+tests:
+  - name: one failed check does not page, a lasting failure does
+    interval: 5s
+    input_series:
+      - series: synthetic_journey_success
+        values: "1 0 1 1 0 0 0 0"
+    alert_rule_test:
+      - { eval_time: 10s, alertname: WalletJourneyFailing, exp_alerts: [] }
+      - eval_time: 30s
+        alertname: WalletJourneyFailing
+        exp_alerts:
+          - exp_labels: { severity: critical }
+            exp_annotations:
+              summary: A customer cannot top up a wallet
+              runbook: ops/RUNBOOK.md#walletjourneyfailing
+  - name: rejected payments (4xx) are not errors, 5xx are
+    interval: 5s
+    input_series:
+      - series: http_server_requests_seconds_count{job="wallet-api",status="201"}
+        values: "0+100x60"
+      - series: http_server_requests_seconds_count{job="wallet-api",status="422"}
+        values: "0+50x60"
+      - series: http_server_requests_seconds_count{job="wallet-api",status="500"}
+        values: "0+0x24 0+5x36"
+    alert_rule_test:
+      - { eval_time: 2m, alertname: HighErrorRate, exp_alerts: [] }
+      - eval_time: 5m
+        alertname: HighErrorRate
+        exp_alerts:
+          - exp_labels: { severity: critical }
+            exp_annotations:
+              summary: More than 1% of requests fail with a server error
+              runbook: ops/RUNBOOK.md#higherrorrate

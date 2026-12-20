@@ -1,0 +1,44 @@
+# The wallet API with monitoring. Local demo only: the passwords are not secret.
+#   ./gradlew bootJar
+#   export WALLET_PAN_KEY=$(openssl rand -base64 32)
+#   docker compose -f ops/docker-compose.yml up -d --build
+name: wallet-ops
+services:
+  db:
+    image: postgres:15
+    environment: { POSTGRES_DB: wallet, POSTGRES_USER: wallet, POSTGRES_PASSWORD: wallet }
+    volumes: ["dbdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "wallet"]
+      interval: 2s
+      retries: 30
+
+  api:
+    build: ..
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      DB_URL: jdbc:postgresql://db:5432/wallet
+      WALLET_PAN_KEY: ${WALLET_PAN_KEY:?run openssl rand -base64 32}
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8081:8081", "127.0.0.1:8082:8082"]
+
+  synthetic:
+    image: python:3.12-slim
+    command: ["python", "-u", "/ops/synthetic.py"]
+    environment: { WALLET_URL: "http://api:8081" }
+    volumes: ["./:/ops:ro"]
+    ports: ["127.0.0.1:9100:9100"]
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes: ["./prometheus:/etc/prometheus:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+
+  grafana:
+    image: grafana/grafana:12.4.17
+    environment: { GF_AUTH_ANONYMOUS_ENABLED: "true", GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer }
+    volumes: ["./grafana/provisioning:/etc/grafana/provisioning:ro"]
+    ports: ["127.0.0.1:3000:3000"]
+
+volumes:
+  dbdata:
