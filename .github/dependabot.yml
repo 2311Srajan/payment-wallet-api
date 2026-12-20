@@ -1,5 +1,16 @@
+# Major versions need a person to plan them, so only minor and patch updates are suggested.
 version: 2
 updates:
-  - { package-ecosystem: gradle, directory: /, schedule: { interval: weekly } }
-  - { package-ecosystem: docker, directory: /, schedule: { interval: weekly } }
-  - { package-ecosystem: github-actions, directory: /, schedule: { interval: monthly } }
+  - package-ecosystem: gradle
+    directory: /
+    schedule: { interval: weekly }
+    groups: { libraries: { patterns: ["*"] } }
+    ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }
+    ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
