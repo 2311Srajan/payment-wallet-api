@@ -55,14 +55,3 @@ jobs:
         run: >-
           docker run --rm -v "$PWD/build/libs:/libs:ro" anchore/grype:v0.124.0
           /libs/payment-wallet-api-1.0.0.jar --only-fixed --by-cve --fail-on high
-
-  before:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '17' }
-      - run: |
-          sed -i "s/boot' version '[^']*'/boot' version '3.2.3'/" build.gradle
-          chmod +x gradlew && ./gradlew -q bootJar
-          docker run --rm -v "$PWD/build/libs:/libs:ro" anchore/grype:v0.124.0 /libs/payment-wallet-api-1.0.0.jar --only-fixed --by-cve

@@ -15,6 +15,12 @@ repositories {
     mavenCentral()
 }
 
+// Security fixes newer than the ones this Spring Boot release ships. Remove a line once Boot catches up.
+ext['tomcat.version'] = '10.1.63'
+ext['jackson-bom.version'] = '2.21.10'
+ext['postgresql.version'] = '42.7.15'
+ext['log4j2.version'] = '2.25.6'
+
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
